@@ -11,6 +11,7 @@
 | `sequencia-listar-vantagens.puml` | Sequência da listagem de vantagens (Sprint 2) |
 | `sequencia-consultar-extrato.puml` | Sequência da consulta de extrato (Sprint 2) |
 | `sequencia-trocar-vantagem.puml` | Sequência da troca por vantagem (apoio, Sprint 2/3) |
+| `sequencia-geral.puml` | Sequência geral do ciclo completo da moeda estudantil (Sprint 3) |
 
 ## Como visualizar
 

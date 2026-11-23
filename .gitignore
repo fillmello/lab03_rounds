@@ -8,6 +8,7 @@ frontend/.next/
 
 .env
 uploads/
+plantuml.jar
 .pytest_cache/
 frontend/tsconfig.tsbuildinfo
 .api.log

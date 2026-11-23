@@ -1,0 +1,67 @@
+@startuml sequencia-geral
+title Sequencia Geral - Ciclo da Moeda Estudantil
+skinparam shadowing false
+autonumber
+
+actor Professor
+actor Aluno
+actor "Empresa Parceira" as Empresa
+participant "Sistema / View" as View
+participant "Controllers" as Controller
+participant "Services" as Service
+participant "Repository" as Repository
+participant "E-mail" as Email
+
+== Reconhecimento ==
+Professor -> View : seleciona aluno e informa moeda/motivo
+View -> Controller : envia moedas
+Controller -> Service : valida saldo e instituição
+Service -> Repository : debita professor e credita aluno
+Repository --> Service : transação registrada
+Service -> Email : notifica aluno e confirma professor
+Email --> Aluno : confirmação do recebimento
+
+== Oferta de vantagens ==
+Empresa -> View : cadastra vantagem com custo e foto
+View -> Controller : cria vantagem
+Controller -> Service : valida dados da empresa
+Service -> Repository : persiste vantagem
+Repository --> Service : vantagem criada
+Service --> View : vantagem disponível
+
+== Consulta ==
+Aluno -> View : consulta vantagens e extrato
+View -> Controller : solicita dados
+Controller -> Service : consulta vantagens/saldo/transações
+Service -> Repository : busca dados
+Repository --> Service : saldo e histórico
+Service --> View : apresenta catálogo e extrato
+
+== Troca ==
+Aluno -> View : seleciona vantagem
+View -> Controller : solicita resgate
+Controller -> Service : valida saldo e vantagem
+alt saldo insuficiente
+  Service --> Controller : saldo insuficiente
+  Controller --> View : informa impossibilidade
+else saldo suficiente
+  Service -> Repository : debita saldo do aluno
+  Service -> Service : gera código único
+  Service -> Repository : registra troca
+  Repository --> Service : troca registrada
+  Service -> Email : envia cupom ao aluno
+  Service -> Email : envia confirmação à empresa
+  Email --> Aluno : cupom com código
+  Email --> Empresa : conferência com o mesmo código
+  Service --> Controller : resgate confirmado
+  Controller --> View : retorna código e saldo restante
+end
+
+Empresa -> View : informa código do cupom
+View -> Controller : consulta troca
+Controller -> Service : valida código da empresa
+Service -> Repository : busca troca vinculada
+Repository --> Service : dados da troca
+Service --> Controller : troca válida
+Controller --> View : apresenta aluno e vantagem
+@enduml

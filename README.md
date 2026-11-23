@@ -11,7 +11,7 @@
   <tr>
     <td width="800px">
       <div align="justify">
-        O <b>Sistema de Moeda Estudantil</b> conecta <b>professores</b>, <b>alunos</b> e <b>empresas parceiras</b> em um ciclo de reconhecimento: cada professor recebe <b>1.000 moedas por semestre</b> (com saldo acumulável) para premiar bom comportamento e participação em aula; os alunos acumulam essas moedas e as trocam por <b>descontos e produtos</b> cadastrados pelas empresas. Cada troca gera um <b>cupom com código único</b>, enviado por e-mail ao aluno e ao parceiro. Este repositório reúne a <b>modelagem UML</b>, a <b>documentação</b> e o <b>código</b> da <b>Release 1</b>, desenvolvido em <b>arquitetura MVC</b> na disciplina de Laboratório de Desenvolvimento de Software.
+        O <b>Sistema de Moeda Estudantil</b> conecta <b>professores</b>, <b>alunos</b> e <b>empresas parceiras</b> em um ciclo de reconhecimento: cada professor recebe <b>1.000 moedas por semestre</b> (com saldo acumulável) para premiar bom comportamento e participação em aula; os alunos acumulam essas moedas e as trocam por <b>descontos e produtos</b> cadastrados pelas empresas. Cada troca gera um <b>cupom com código único</b>, enviado por e-mail ao aluno e ao parceiro. Este repositório reúne a <b>modelagem UML</b>, a <b>documentação</b> e o <b>código</b> da <b>Release 2</b>, desenvolvido em <b>arquitetura MVC</b> na disciplina de Laboratório de Desenvolvimento de Software.
       </div>
     </td>
     <td>
@@ -26,7 +26,7 @@
 
 ## 🚧 Status do Projeto
 
-🟢 **Release 1 funcional (Sprint 03)** — modelagem, persistência, CRUDs e fluxo completo de moedas implementados.
+🟢 **Release 2 funcional (Lab04S03)** — modelagem integrada, CRUD de vantagens e troca completa com cupom por e-mail implementados.
 
 [![Versão](https://img.shields.io/badge/Versão-v0.1.0-blue)](https://github.com/fillmello/lab03_rounds/releases)
 [![Sprint](https://img.shields.io/badge/Sprint-Lab03S03-orange)](docs/sprints/lab03s01.md)
@@ -118,6 +118,7 @@
 | **Lab03S01** | 6 | Casos de Uso, Histórias do Usuário, Diagrama de Classes, Diagrama de Componentes | ✅ Concluída |
 | **Lab03S02** | 7 | Modelo ER, estratégia de acesso a dados (ORM/DAO), CRUD inicial de aluno e empresa parceira | ✅ Concluída |
 | **Lab03S03** | 7 | CRUD final, apresentação da arquitetura e persistência, tutorial das tecnologias (~20 min) | ✅ Concluída ([tutorial](docs/tutorial_arquitetura.md)) |
+| **Lab04S01–S03** | 21 | Release 2: sequências, vantagens, troca com cupom e apresentação final | ✅ Sprint 3 concluída |
 
 ---
 
@@ -211,8 +212,11 @@ Os fontes estão em [`docs/diagramas/`](docs/diagramas/) (`.puml`) e as imagens 
 | <img src="docs/diagramas/img/diagrama-de-componentes.png" alt="Diagrama de Componentes" width="450px"> | <img src="docs/diagramas/img/sequencia-enviar-moedas.png" alt="Sequência de envio de moedas" width="450px"> |
 | [`diagrama-de-componentes.puml`](docs/diagramas/diagrama-de-componentes.puml) | [`sequencia-enviar-moedas.puml`](docs/diagramas/sequencia-enviar-moedas.puml) |
 | **Sequência: Trocar Vantagem** | **Modelo ER** |
-| <img src="docs/diagramas/img/sequencia-trocar-vantagem.png" alt="Sequência de troca de vantagem" width="450px"> | _Sprint Lab03S02_ |
+| <img src="docs/diagramas/img/sequencia-trocar-vantagem.png" alt="Sequência de troca de vantagem" width="450px"> | <img src="docs/diagramas/img/modelo-er.png" alt="Modelo ER" width="450px"> |
 | [`sequencia-trocar-vantagem.puml`](docs/diagramas/sequencia-trocar-vantagem.puml) | [`modelo-er.puml`](docs/diagramas/modelo-er.puml) |
+| **Sequência Geral** | **Ciclo da Moeda Estudantil** |
+| <img src="docs/diagramas/img/sequencia-geral.png" alt="Sequência geral do ciclo da moeda estudantil" width="450px"> | Release 2 / Lab04S03 |
+| [`sequencia-geral.puml`](docs/diagramas/sequencia-geral.puml) | Reconhecimento, vantagens, consulta, troca e conferência |
 
 Histórias do Usuário: [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md)
 
