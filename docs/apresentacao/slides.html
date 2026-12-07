@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sistema de Moeda Estudantil - Apresentação Final (Release 3)</title>
+<!--
+  Fonte dos slides. O PDF (apresentacao-final.pdf) é gerado a partir deste arquivo:
+  abra no Edge/Chrome > Imprimir > Salvar como PDF (margens: nenhuma, gráficos de fundo: ligado).
+  Cada <section class="slide"> é um slide de 1280x720.
+-->
+<style>
+  :root {
+    --verde: #1F4D3A;      /* cor dominante, a mesma marca do front-end */
+    --verde-2: #2F6B4F;
+    --verde-claro: #E8F0EB;
+    --ouro: #D99A1E;       /* acento: a moeda */
+    --texto: #1B2420;
+    --muted: #5B6B63;
+    --fundo: #FFFFFF;
+    --cinza: #F3F5F4;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #9AA59F; }
+  body { font-family: Arial, Helvetica, sans-serif; color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--fundo); margin: 24px auto; page-break-after: always; break-after: page;
+    padding: 56px 72px 48px;
+  }
+  @media print { html, body { background: none; } .slide { margin: 0; } }
+
+  /* Motivo visual: a moeda (círculo com "M") */
+  .coin { width: 44px; height: 44px; border-radius: 50%; background: var(--ouro); color: #fff;
+          display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px;
+          box-shadow: inset 0 0 0 4px rgba(255,255,255,.35); flex: none; }
+  .coin.sm { width: 30px; height: 30px; font-size: 15px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+
+  .kicker { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--verde-2); font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.1; font-weight: 700; color: var(--verde); }
+  h2 { font-size: 22px; font-weight: 700; color: var(--verde); }
+  p, li { font-size: 17px; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .pg { position: absolute; right: 40px; bottom: 22px; font-size: 13px; color: var(--muted); }
+
+  /* Slides escuros (capa, divisória, fim) */
+  .dark { background: var(--verde); color: #fff; }
+  .dark h1 { color: #fff; }
+  .dark .kicker { color: #F1C76A; }
+  .dark .pg { color: #A9C2B5; }
+
+  /* Imagens */
+  .frame { background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(20,50,35,.14); padding: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .shot { border-radius: 12px; box-shadow: 0 6px 24px rgba(20,50,35,.16); border: 1px solid #E3E8E5; display: block; }
+
+  .row { display: flex; gap: 32px; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+  .note { background: var(--verde-claro); border-radius: 12px; padding: 16px 20px; }
+  .note p { font-size: 16px; }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  ul.clean li { display: flex; gap: 12px; align-items: flex-start; }
+  ul.clean li .coin { margin-top: 1px; }
+  b { color: var(--verde); }
+  .dark b { color: #F1C76A; }
+  .flow { border: 2px solid var(--verde-2); border-radius: 12px; padding: 12px 18px; font-size: 18px; font-weight: 700; color: var(--verde); background: #fff; min-width: 150px; }
+  .flow small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+  .flow.strong { background: var(--verde); color: #fff; }
+  .flow.strong small { color: #CFE0D6; }
+  .arrow { font-size: 28px; color: var(--ouro); font-weight: 700; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 15px; background: var(--cinza); padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Capa -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;padding-left:110px">
+  <div style="display:flex;gap:18px;align-items:center;margin-bottom:36px">
+    <span class="coin" style="width:72px;height:72px;font-size:36px">M</span>
+    <span style="font-size:22px;color:#CFE0D6">moeda estudantil</span>
+  </div>
+  <div class="kicker">Laboratório de Desenvolvimento de Software · Lab05</div>
+  <h1 style="font-size:64px;max-width:900px">Apresentação Final<br>Sistema de Moeda Estudantil</h1>
+  <p style="font-size:22px;color:#CFE0D6;margin-top:24px">Release 3: QR Code no cupom e implantação em nuvem</p>
+  <p style="font-size:16px;color:#A9C2B5;margin-top:56px">github.com/fillmello/lab03_rounds</p>
+</section>
+
+<!-- 2. O sistema -->
+<section class="slide">
+  <div class="kicker">O sistema</div>
+  <h1>Mérito em sala de aula vira moeda e a moeda vira vantagem</h1>
+  <div class="row" style="margin-top:44px">
+    <div class="col note" style="flex:1;padding:26px">
+      <span class="coin">P</span>
+      <h2>Professor</h2>
+      <p>Recebe <b>1.000 moedas por semestre</b> (saldo acumula) e envia aos alunos da sua instituição, sempre com um motivo.</p>
+    </div>
+    <div class="col note" style="flex:1;padding:26px">
+      <span class="coin">A</span>
+      <h2>Aluno</h2>
+      <p>Recebe moedas por e-mail, consulta o extrato e troca o saldo por vantagens das empresas parceiras.</p>
+    </div>
+    <div class="col note" style="flex:1;padding:26px">
+      <span class="coin">E</span>
+      <h2>Empresa parceira</h2>
+      <p>Cadastra vantagens com foto e custo e confere, na troca presencial, o código do cupom (agora também em QR Code).</p>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:34px">Front-end Next.js · API FastAPI em camadas (controller, service, repository, model) · PostgreSQL · e-mail via SMTP</p>
+  <span class="pg">2</span>
+</section>
+
+<!-- 3. Casos de uso -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:330px;flex:none;padding-top:8px">
+      <div class="kicker">Modelagem</div>
+      <h1>Casos de uso</h1>
+      <p class="muted">Três atores humanos, cada um com o seu painel. Todos passam pelo login.</p>
+      <ul class="clean" style="margin-top:8px">
+        <li><span class="coin sm">1</span><p>Professor envia moedas e consulta o extrato</p></li>
+        <li><span class="coin sm">2</span><p>Aluno se cadastra, troca moedas e consulta o extrato</p></li>
+        <li><span class="coin sm">3</span><p>Empresa cadastra vantagens e confere cupons</p></li>
+      </ul>
+    </div>
+    <div class="frame" style="flex:1;height:600px"><img src="../diagramas/img/casos-de-uso.png" alt="Diagrama de casos de uso"></div>
+  </div>
+  <span class="pg">3</span>
+</section>
+
+<!-- 4. Classes -->
+<section class="slide">
+  <div class="kicker">Modelagem</div>
+  <h1>Diagrama de classes</h1>
+  <div class="frame" style="height:520px;margin-top:22px"><img src="../diagramas/img/diagrama-de-classes.png" alt="Diagrama de classes"></div>
+  <span class="pg">4</span>
+</section>
+
+<!-- 5. ER -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:380px;flex:none;padding-top:8px">
+      <div class="kicker">Persistência</div>
+      <h1>Modelo entidade-relacionamento</h1>
+      <p class="muted">Mapeado com SQLAlchemy 2.0. Professor, aluno e empresa herdam de usuário.</p>
+      <div class="note" style="margin-top:10px"><p>Cada <b>troca de vantagem</b> guarda o custo pago e um <b>código único</b>. Esse código é o conteúdo do QR Code.</p></div>
+    </div>
+    <div class="frame" style="flex:1;height:608px"><img src="../diagramas/img/modelo-er.png" alt="Modelo entidade-relacionamento"></div>
+  </div>
+  <span class="pg">5</span>
+</section>
+
+<!-- 6. Componentes -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:380px;flex:none;padding-top:8px">
+      <div class="kicker">Arquitetura</div>
+      <h1>Diagrama de componentes</h1>
+      <p class="muted">A interface web conversa com módulos de autenticação, cadastro, moedas e vantagens. Moedas e vantagens disparam a notificação por e-mail.</p>
+    </div>
+    <div class="frame" style="flex:1;height:608px"><img src="../diagramas/img/diagrama-de-componentes.png" alt="Diagrama de componentes"></div>
+  </div>
+  <span class="pg">6</span>
+</section>
+
+<!-- 7. Sequência geral -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:470px;flex:none;padding-top:8px">
+      <div class="kicker">Comportamento</div>
+      <h1>Diagrama de sequência geral</h1>
+      <p class="muted">O ciclo completo da moeda, do reconhecimento à conferência da vantagem.</p>
+      <ul class="clean" style="margin-top:6px">
+        <li><span class="coin sm">1</span><p>Professor envia moedas com motivo</p></li>
+        <li><span class="coin sm">2</span><p>Aluno consulta saldo e extrato</p></li>
+        <li><span class="coin sm">3</span><p>Empresa cadastra a vantagem</p></li>
+        <li><span class="coin sm">4</span><p>Aluno troca e recebe o cupom</p></li>
+        <li><span class="coin sm">5</span><p>Empresa confere o mesmo código</p></li>
+      </ul>
+    </div>
+    <div class="frame" style="flex:1;height:608px"><img src="../diagramas/img/sequencia-geral.png" alt="Diagrama de sequência geral"></div>
+  </div>
+  <span class="pg">7</span>
+</section>
+
+<!-- 8. Comunicação (Lab05S01) -->
+<section class="slide">
+  <div class="kicker">Novo na Release 3</div>
+  <h1>Diagrama de comunicação: trocar vantagem com QR Code</h1>
+  <div class="frame" style="height:440px;margin-top:20px"><img src="../diagramas/img/comunicacao-trocar-vantagem-qrcode.png" alt="Diagrama de comunicação da troca de vantagem com QR Code"></div>
+  <p class="muted" style="margin-top:16px">A ordem vem da numeração, não da posição: <b>1.1.3.1 gerar_png(codigo)</b> acontece dentro de <b>1.1.3 cupom_aluno</b>. Os e-mails (2 e 3) saem depois da resposta HTTP.</p>
+  <span class="pg">8</span>
+</section>
+
+<!-- 9. Implantação (Lab05S01) -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:520px;flex:none;padding-top:8px">
+      <div class="kicker">Novo na Release 3</div>
+      <h1>Diagrama de implantação</h1>
+      <ul class="clean" style="margin-top:10px">
+        <li><span class="coin sm">1</span><p><b>Vercel</b> serve o Next.js e repassa <code>/api</code> e <code>/uploads</code> para a API</p></li>
+        <li><span class="coin sm">2</span><p><b>Render</b> roda a API FastAPI (Python 3.12, Uvicorn)</p></li>
+        <li><span class="coin sm">3</span><p><b>PostgreSQL gerenciado</b> no Render, criado pelo <code>render.yaml</code></p></li>
+        <li><span class="coin sm">4</span><p><b>Mailtrap</b> recebe os e-mails por SMTP com STARTTLS</p></li>
+      </ul>
+      <div class="note" style="margin-top:6px"><p>Senhas e tokens ficam só nas variáveis de ambiente do Render. Nenhum segredo no repositório.</p></div>
+    </div>
+    <div class="frame" style="flex:1;height:608px"><img src="../diagramas/img/diagrama-de-implantacao.png" alt="Diagrama de implantação"></div>
+  </div>
+  <span class="pg">9</span>
+</section>
+
+<!-- 10. Divisória -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;padding-left:110px">
+  <span class="coin" style="width:64px;height:64px;font-size:30px;margin-bottom:30px">M</span>
+  <div class="kicker">Demonstração</div>
+  <h1 style="font-size:56px">O sistema funcionando</h1>
+  <p style="font-size:20px;color:#CFE0D6;margin-top:18px">Professor envia moedas, aluno troca por vantagem, empresa confere o cupom</p>
+  <span class="pg">10</span>
+</section>
+
+<!-- 11. UC06 -->
+<section class="slide">
+  <div class="kicker">UC06</div>
+  <h1>Envio de moedas</h1>
+  <p class="muted" style="margin-top:10px">O professor escolhe um aluno da própria instituição, a quantidade e o motivo. Sem saldo suficiente, o envio é recusado.</p>
+  <img class="shot" src="img/uc06-enviar-moedas.png" alt="Tela de envio de moedas" style="width:1000px;margin:28px auto 0">
+  <span class="pg">11</span>
+</section>
+
+<!-- 12. UC05 -->
+<section class="slide">
+  <div class="kicker">UC05</div>
+  <h1>Consulta de extrato</h1>
+  <div class="row" style="margin-top:26px;align-items:flex-start">
+    <div class="col" style="flex:1">
+      <h2>Professor</h2>
+      <img class="shot" src="img/uc05-extrato-professor.png" alt="Extrato do professor" style="width:100%">
+      <p class="muted">Envios com o motivo de cada um. O saldo já inclui o crédito de 1.000 moedas do semestre.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <h2>Aluno</h2>
+      <img class="shot" src="img/uc05-extrato-aluno.png" alt="Extrato do aluno" style="width:100%">
+      <p class="muted">Moedas recebidas e trocas, com o código do cupom.</p>
+    </div>
+  </div>
+  <span class="pg">12</span>
+</section>
+
+<!-- 13. UC11 -->
+<section class="slide">
+  <div class="kicker">UC11</div>
+  <h1>Cadastro de vantagens</h1>
+  <p class="muted" style="margin-top:10px">A empresa informa descrição, custo em moedas e foto (JPG ou PNG, até 2 MB). Vantagem já resgatada não pode ser removida.</p>
+  <div class="row" style="margin-top:30px;align-items:flex-start">
+    <div class="col" style="flex:1"><h2>Nova vantagem</h2><img class="shot" src="img/uc11-cadastrar-vantagem.png" alt="Formulário de nova vantagem" style="width:100%"></div>
+    <div class="col" style="flex:1"><h2>Minhas vantagens</h2><img class="shot" src="img/uc11-minhas-vantagens.png" alt="Lista de vantagens da empresa" style="width:100%"></div>
+  </div>
+  <span class="pg">13</span>
+</section>
+
+<!-- 14. UC08 -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:330px;flex:none;padding-top:8px">
+      <div class="kicker">UC08</div>
+      <h1>Listagem de vantagens</h1>
+      <p class="muted">O aluno vê o catálogo de todas as empresas, com foto, empresa e custo. O botão de troca só fica ativo com saldo suficiente.</p>
+    </div>
+    <div style="flex:1;display:flex;align-items:center"><img class="shot" src="img/uc08-listar-vantagens.png" alt="Catálogo de vantagens" style="width:100%"></div>
+  </div>
+  <span class="pg">14</span>
+</section>
+
+<!-- 15. UC09 + conferência -->
+<section class="slide">
+  <div class="kicker">UC09</div>
+  <h1>Troca de vantagem e conferência</h1>
+  <div class="row" style="margin-top:26px;align-items:flex-start">
+    <div class="col" style="flex:1.1">
+      <h2>1. O aluno troca e recebe o código</h2>
+      <img class="shot" src="img/uc09-resgate.png" alt="Resgate realizado com o código do cupom" style="width:100%">
+      <p class="muted">Saldo atualizado na hora: 170 → 130 moedas.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <h2>2. A empresa confere o mesmo código</h2>
+      <img class="shot" src="img/conferir-codigo.png" alt="Conferência do código pela empresa" style="width:100%">
+      <div class="note"><p>O saldo é debitado, a troca é gravada e o código vai por e-mail ao aluno e à empresa.</p></div>
+    </div>
+  </div>
+  <span class="pg">15</span>
+</section>
+
+<!-- 16. QR Code -->
+<section class="slide">
+  <div class="row" style="height:100%">
+    <div class="col" style="width:600px;flex:none;padding-top:8px">
+      <div class="kicker">Novo na Release 3</div>
+      <h1>Cupom com QR Code</h1>
+      <ul class="clean" style="margin-top:12px">
+        <li><span class="coin sm">1</span><p>A biblioteca <b>qrcode</b> gera um PNG a partir do código do cupom (<code>qrcode_cupom.gerar_png</code>)</p></li>
+        <li><span class="coin sm">2</span><p>O QR codifica <b>exatamente o mesmo texto</b> enviado à empresa, não um valor novo</p></li>
+        <li><span class="coin sm">3</span><p>O e-mail tem o QR <b>no corpo</b> (HTML) e <b>como anexo</b> <code>cupom-CODIGO.png</code></p></li>
+        <li><span class="coin sm">4</span><p>Os testes leem a imagem com <b>zxing-cpp</b> e comparam com o código: 62 testes passando</p></li>
+      </ul>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><img class="shot" src="img/email-cupom-qrcode.png" alt="E-mail do cupom com QR Code" style="width:520px"></div>
+  </div>
+  <span class="pg">16</span>
+</section>
+
+<!-- 17. Implantação em nuvem -->
+<section class="slide">
+  <div class="kicker">Novo na Release 3</div>
+  <h1>Implantação em nuvem</h1>
+  <div class="row" style="margin-top:34px;align-items:stretch">
+    <div class="col note" style="flex:1;padding:24px">
+      <span class="coin">1</span>
+      <h2>Front-end no Vercel</h2>
+      <p>Diretório <code>frontend</code>. Variáveis: <code>NEXT_PUBLIC_API_URL=/api</code> e <code>API_PROXY_URL</code> com o endereço da API.</p>
+    </div>
+    <div class="col note" style="flex:1;padding:24px">
+      <span class="coin">2</span>
+      <h2>Back-end no Render</h2>
+      <p>Blueprint <code>render.yaml</code>: cria a API e o PostgreSQL, gera <code>SESSION_SECRET</code> e liga cookie seguro.</p>
+    </div>
+    <div class="col note" style="flex:1;padding:24px">
+      <span class="coin">3</span>
+      <h2>Uma origem só</h2>
+      <p>O Next.js repassa <code>/api</code> para o Render. Para o navegador é o mesmo site, então o cookie de sessão continua funcionando.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;margin-top:40px">
+    <div class="flow">Navegador</div><span class="arrow">→</span>
+    <div class="flow">Vercel<small>Next.js · /api, /uploads</small></div><span class="arrow">→</span>
+    <div class="flow strong">Render<small>FastAPI + Uvicorn</small></div><span class="arrow">→</span>
+    <div class="col" style="gap:10px">
+      <div class="flow">PostgreSQL<small>dados</small></div>
+      <div class="flow">Mailtrap<small>cupom com QR Code</small></div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:28px">A URL do banco entregue pelo Render (<code>postgresql://</code>) é convertida para o driver psycopg 3 na configuração da API.</p>
+  <span class="pg">17</span>
+</section>
+
+<!-- 18. Tecnologias -->
+<section class="slide">
+  <div class="kicker">Stack</div>
+  <h1>Tecnologias</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px">
+    <div class="note"><h2>Python 3.12</h2><p class="muted">linguagem do back-end</p></div>
+    <div class="note"><h2>FastAPI</h2><p class="muted">API REST + Uvicorn</p></div>
+    <div class="note"><h2>SQLAlchemy 2</h2><p class="muted">ORM e repositórios</p></div>
+    <div class="note"><h2>PostgreSQL</h2><p class="muted">banco em produção (SQLite local)</p></div>
+    <div class="note"><h2>Next.js 15</h2><p class="muted">front-end com React 19</p></div>
+    <div class="note"><h2>TypeScript</h2><p class="muted">tipagem do front-end</p></div>
+    <div class="note"><h2>qrcode</h2><p class="muted">QR Code do cupom</p></div>
+    <div class="note"><h2>Mailtrap</h2><p class="muted">SMTP dos e-mails</p></div>
+    <div class="note"><h2>Vercel</h2><p class="muted">hospedagem do front-end</p></div>
+    <div class="note"><h2>Render</h2><p class="muted">API e banco gerenciado</p></div>
+    <div class="note"><h2>pytest</h2><p class="muted">62 testes automatizados</p></div>
+    <div class="note"><h2>PlantUML</h2><p class="muted">diagramas versionados</p></div>
+  </div>
+  <span class="pg">18</span>
+</section>
+
+<!-- 19. Fim -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;padding-left:110px">
+  <span class="coin" style="width:72px;height:72px;font-size:36px;margin-bottom:34px">M</span>
+  <h1 style="font-size:60px">Obrigado pela atenção!</h1>
+  <p style="font-size:26px;color:#CFE0D6;margin-top:16px">Perguntas?</p>
+  <p style="font-size:16px;color:#A9C2B5;margin-top:56px">github.com/fillmello/lab03_rounds</p>
+  <span class="pg">19</span>
+</section>
+
+</body>
+</html>
