@@ -7,7 +7,10 @@ export function apiUrl(): string {
 }
 
 export function apiOrigin(): string {
-  return new URL(apiUrl()).origin;
+  const url = apiUrl();
+  // URL relativa ("/api" em produção): fotos em /uploads também vêm da mesma origem, pelo proxy.
+  if (url.startsWith("/")) return "";
+  return new URL(url).origin;
 }
 
 function getErrorMessage(body: unknown): string {
