@@ -12,6 +12,8 @@
 | `sequencia-consultar-extrato.puml` | Sequência da consulta de extrato (Sprint 2) |
 | `sequencia-trocar-vantagem.puml` | Sequência da troca por vantagem (apoio, Sprint 2/3) |
 | `sequencia-geral.puml` | Sequência geral do ciclo completo da moeda estudantil (Sprint 3) |
+| `comunicacao-trocar-vantagem-qrcode.puml` | Comunicação da troca de vantagem com QR Code (Lab05S01) |
+| `diagrama-de-implantacao.puml` | Implantação em nuvem: Vercel, Render, PostgreSQL e Mailtrap (Lab05S01) |
 
 ## Como visualizar
 
