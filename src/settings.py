@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +21,15 @@ class Settings(BaseSettings):
     mail_user: str = ""
     mail_password: str = ""
     mail_from: str = "Moeda Estudantil <noreply@moeda.local>"
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg3_driver(cls, url: str) -> str:
+        # Render/Railway/Heroku entregam "postgres://" ou "postgresql://"; o driver instalado é o psycopg 3.
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix):]
+        return url
 
     @property
     def cors_origin_list(self) -> list[str]:
