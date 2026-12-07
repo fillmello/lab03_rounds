@@ -36,12 +36,12 @@ Seguimos o README como se fôssemos novos integrantes do grupo.
 
 | Etapa | Resultado | Observação |
 |---|---|---|
-| `git clone` | ✅ OK | 73 commits, 9 branches remotas. |
-| Frontend: `npm ci` + `npm run build` | ✅ OK | Build do Vite 6.4.5 em cerca de 2 s, sem avisos. |
-| Backend: `./mvnw package` e execução | ✅ OK | Maven Wrapper incluído; não é preciso instalar o Maven. O jar sobe em cerca de 7,6 s com H2, e `GET /alunos` e `GET /vantagens` respondem 200. |
-| Banco de dados | ✅ Simples | H2 em arquivo (`./data/demo`), criado automaticamente; a pasta `/data` está no `.gitignore`. |
-| Dados iniciais | ✅ Muito bom | Seed idempotente com instituições, professores, empresa e vantagens. As credenciais estão documentadas no README. |
-| E-mail | ⚠️ Parcial | Sem `MAIL_PASSWORD`, o envio falha "silenciosamente": cai em um *fallback* que só imprime no console. Isso funciona para desenvolvimento, mas não está claro no README. |
+| `git clone` | OK | 73 commits, 9 branches remotas. |
+| Frontend: `npm ci` + `npm run build` | OK | Build do Vite 6.4.5 em cerca de 2 s, sem avisos. |
+| Backend: `./mvnw package` e execução | OK | Maven Wrapper incluído; não é preciso instalar o Maven. O jar sobe em cerca de 7,6 s com H2, e `GET /alunos` e `GET /vantagens` respondem 200. |
+| Banco de dados | [OK] Simples | H2 em arquivo (`./data/demo`), criado automaticamente; a pasta `/data` está no `.gitignore`. |
+| Dados iniciais | [OK] Muito bom | Seed idempotente com instituições, professores, empresa e vantagens. As credenciais estão documentadas no README. |
+| E-mail | [Atenção] Parcial | Sem `MAIL_PASSWORD`, o envio falha "silenciosamente": cai em um *fallback* que só imprime no console. Isso funciona para desenvolvimento, mas não está claro no README. |
 
 > **Validado em 07/12/2026:** build e execução do commit `991f959` com JDK 27 (o `pom.xml` compila para Java 21). Com o JDK 11, que era o padrão da nossa máquina, o build falha: é preciso um JDK 21 ou superior.
 
@@ -98,16 +98,16 @@ Sim, para o escopo. Spring Boot + JPA e React + Vite são escolhas comuns e bem 
 
 | Aspecto | Avaliação |
 |---|---|
-| **Estrutura de pastas** | ✅ Clara: backend na raiz, `frontend/` separado, `docs/` com `diagramas/`, `diagramas/sequencia/`, `historias-de-usuario.md` e `contribuicao/<pessoa>/<release>/<sprint>.md`. |
-| **Documentação** | ✅ Muito boa. O README tem índice, regras de negócio, API, deploy e limitações conhecidas. Há 10 diagramas (casos de uso, classes, componentes, implantação, comunicação, ER) e 8 diagramas de sequência por caso de uso. |
-| **Mensagens de commit** | ⚠️ Mistas. Parte segue *Conventional Commits* (`feat:`, `docs:`, `hotfix:`, `chore:`); outra parte é genérica: *"Add files via upload"*, *"Update sprint3.md"*, *"alteracoes realizadas para finalizacao da sprint"*, *"sprint 1 release 3"*. |
-| **Branches e PRs** | ⚠️ Houve uso de PRs (#3, #4 e #5 fundidos), mas boa parte dos commits foi direto na `main`. Restam 8 branches remotas antigas, que parecem já integradas (`sprint2`, `feat/crud-empresa-parceira`, `henrique-najar/sprint2` etc.) e poderiam ser apagadas. |
-| **Identidade dos autores** | ⚠️ O mesmo integrante aparece com nomes diferentes: *"Henrique Najar"* / *"najarhenrique"* e *"Arthur Drumond"* / *"Arthur Drumond Barbosa Soares"*. Isso atrapalha as estatísticas de contribuição. Um arquivo `.mailmap` resolveria. |
-| **Upload pela web** | ⚠️ Os commits *"Add files via upload"* indicam arquivos enviados pela interface do GitHub, sem passar pelo fluxo local. |
-| **Contribuições por sprint** | ⚠️ Falta `docs/contribuicao/arthurdrumond/release-2/sprint2.md` (os outros sprints existem). |
-| **CI / testes** | ❌ Não há `.github/workflows`. Os testes se resumem ao `contextLoads()` gerado pelo Spring Initializr. |
-| **Boilerplate** | ⚠️ O `pom.xml` mantém `<licenses>`, `<developers>` e `<scm>` vazios do Initializr, e as dependências do ZXing estão com a indentação quebrada. |
-| **Segredos** | ✅ A senha SMTP não está no repositório. ⚠️ Porém o `application.properties` traz como padrão o login Brevo e o e-mail pessoal do integrante (`app.mail.from`). |
+| **Estrutura de pastas** | [OK] Clara: backend na raiz, `frontend/` separado, `docs/` com `diagramas/`, `diagramas/sequencia/`, `historias-de-usuario.md` e `contribuicao/<pessoa>/<release>/<sprint>.md`. |
+| **Documentação** | [OK] Muito boa. O README tem índice, regras de negócio, API, deploy e limitações conhecidas. Há 10 diagramas (casos de uso, classes, componentes, implantação, comunicação, ER) e 8 diagramas de sequência por caso de uso. |
+| **Mensagens de commit** | [Atenção] Mistas. Parte segue *Conventional Commits* (`feat:`, `docs:`, `hotfix:`, `chore:`); outra parte é genérica: *"Add files via upload"*, *"Update sprint3.md"*, *"alteracoes realizadas para finalizacao da sprint"*, *"sprint 1 release 3"*. |
+| **Branches e PRs** | [Atenção] Houve uso de PRs (#3, #4 e #5 fundidos), mas boa parte dos commits foi direto na `main`. Restam 8 branches remotas antigas, que parecem já integradas (`sprint2`, `feat/crud-empresa-parceira`, `henrique-najar/sprint2` etc.) e poderiam ser apagadas. |
+| **Identidade dos autores** | [Atenção] O mesmo integrante aparece com nomes diferentes: *"Henrique Najar"* / *"najarhenrique"* e *"Arthur Drumond"* / *"Arthur Drumond Barbosa Soares"*. Isso atrapalha as estatísticas de contribuição. Um arquivo `.mailmap` resolveria. |
+| **Upload pela web** | [Atenção] Os commits *"Add files via upload"* indicam arquivos enviados pela interface do GitHub, sem passar pelo fluxo local. |
+| **Contribuições por sprint** | [Atenção] Falta `docs/contribuicao/arthurdrumond/release-2/sprint2.md` (os outros sprints existem). |
+| **CI / testes** | [Falta] Não há `.github/workflows`. Os testes se resumem ao `contextLoads()` gerado pelo Spring Initializr. |
+| **Boilerplate** | [Atenção] O `pom.xml` mantém `<licenses>`, `<developers>` e `<scm>` vazios do Initializr, e as dependências do ZXing estão com a indentação quebrada. |
+| **Segredos** | [OK] A senha SMTP não está no repositório. [Atenção] Porém o `application.properties` traz como padrão o login Brevo e o e-mail pessoal do integrante (`app.mail.from`). |
 
 ---
 
@@ -203,16 +203,16 @@ public TransferenciaMoedas transferir(TransferenciaRequest req) {
 
 | Prioridade | Sugestão |
 |---|---|
-| 🔴 Alta | Parar de serializar entidades nos controllers de moeda: devolver um DTO (`TransacaoResponse`) ou, no mínimo, `@JsonIgnore` em `Usuario.getSenha()` (A1). |
-| 🔴 Alta | Corrigir o NPE de aluno associado só a uma empresa (seção 5.2) e criar um teste para esse cenário. |
-| 🔴 Alta | Adotar Spring Security com sessão ou JWT, validando no backend que o `professorId` da transferência é o do usuário autenticado. Proteger `/moedas/distribuir-semestral` (perfil admin ou `@Scheduled`) (A2). |
-| 🟠 Média | Guardar senhas com `BCryptPasswordEncoder` (A3) e trocar o `findAll()` do login por `findByLogin` (A4). |
-| 🟠 Média | Escrever testes de unidade para `MoedaService` (as regras de saldo, instituição e associação com empresa são o coração do sistema) e criar um workflow simples de CI (`mvn test` + `npm run build`). |
-| 🟠 Média | Unificar o tratamento de erros (A5) em um único `@RestControllerAdvice` com um formato de corpo padrão, e padronizar a acentuação. |
-| 🟡 Baixa | Alinhar a versão do Java e do Spring Boot entre README, `pom.xml` e `Dockerfile`; corrigir o `.env.example`. |
-| 🟡 Baixa | Dividir `App.jsx` em `components/` e `pages/`, com linhas formatadas (Prettier); remover `static/index.html` da Release 1 (A6, A7). |
-| 🟡 Baixa | Trocar `System.out` pelo logger (SLF4J); tornar o semestre configurável ou calculado. |
-| 🟡 Baixa | No GitHub: apagar branches já integradas, adicionar `.mailmap`, evitar *upload* pela web e padronizar *Conventional Commits*. |
+| Alta | Parar de serializar entidades nos controllers de moeda: devolver um DTO (`TransacaoResponse`) ou, no mínimo, `@JsonIgnore` em `Usuario.getSenha()` (A1). |
+| Alta | Corrigir o NPE de aluno associado só a uma empresa (seção 5.2) e criar um teste para esse cenário. |
+| Alta | Adotar Spring Security com sessão ou JWT, validando no backend que o `professorId` da transferência é o do usuário autenticado. Proteger `/moedas/distribuir-semestral` (perfil admin ou `@Scheduled`) (A2). |
+| Média | Guardar senhas com `BCryptPasswordEncoder` (A3) e trocar o `findAll()` do login por `findByLogin` (A4). |
+| Média | Escrever testes de unidade para `MoedaService` (as regras de saldo, instituição e associação com empresa são o coração do sistema) e criar um workflow simples de CI (`mvn test` + `npm run build`). |
+| Média | Unificar o tratamento de erros (A5) em um único `@RestControllerAdvice` com um formato de corpo padrão, e padronizar a acentuação. |
+| Baixa | Alinhar a versão do Java e do Spring Boot entre README, `pom.xml` e `Dockerfile`; corrigir o `.env.example`. |
+| Baixa | Dividir `App.jsx` em `components/` e `pages/`, com linhas formatadas (Prettier); remover `static/index.html` da Release 1 (A6, A7). |
+| Baixa | Trocar `System.out` pelo logger (SLF4J); tornar o semestre configurável ou calculado. |
+| Baixa | No GitHub: apagar branches já integradas, adicionar `.mailmap`, evitar *upload* pela web e padronizar *Conventional Commits*. |
 
 ---
 

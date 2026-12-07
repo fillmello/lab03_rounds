@@ -2,7 +2,7 @@
 
 ---
 
-# 🪙 Sistema de Moeda Estudantil 👨‍💻
+# Sistema de Moeda Estudantil 
 
 > [!NOTE]
 > Plataforma que estimula o **reconhecimento do mérito estudantil** por meio de uma **moeda virtual**: professores distribuem moedas aos alunos e os alunos as trocam por **vantagens em empresas parceiras**.  
@@ -24,66 +24,66 @@
 
 ---
 
-## 🚧 Status do Projeto
+## Status do Projeto
 
-🟢 **Release 3 (Lab05S01)** — cupom por e-mail com QR Code, diagramas de comunicação e de implantação, e configuração de implantação em nuvem (Vercel + Render).
+**Release 3 (Lab05S01)** — cupom por e-mail com QR Code, diagramas de comunicação e de implantação, e configuração de implantação em nuvem (Vercel + Render).
 
 [![Versão](https://img.shields.io/badge/Versão-v0.1.0-blue)](https://github.com/fillmello/lab03_rounds/releases)
 [![Sprint](https://img.shields.io/badge/Sprint-Lab03S03-orange)](docs/sprints/lab03s01.md)
 [![Modelagem](https://img.shields.io/badge/Modelagem-PlantUML-green)](docs/diagramas)
-[![Arquitetura](https://img.shields.io/badge/Arquitetura-MVC-blueviolet)](#-arquitetura)
-[![Licença](https://img.shields.io/github/license/fillmello/lab03_rounds)](#-licença)
+[![Arquitetura](https://img.shields.io/badge/Arquitetura-MVC-blueviolet)](#arquitetura)
+[![Licença](https://img.shields.io/github/license/fillmello/lab03_rounds)](#licença)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/fillmello/lab03_rounds?style=for-the-badge&logo=clockify) ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/fillmello/lab03_rounds?style=for-the-badge&color=007ec6&logo=gitkraken) ![GitHub repo size](https://img.shields.io/github/repo-size/fillmello/lab03_rounds?style=for-the-badge&logo=files) ![GitHub stars](https://img.shields.io/github/stars/fillmello/lab03_rounds?style=for-the-badge&logo=github) ![GitHub forks](https://img.shields.io/github/forks/fillmello/lab03_rounds?style=for-the-badge&logo=git) ![GitHub license](https://img.shields.io/github/license/fillmello/lab03_rounds?style=for-the-badge&color=007ec6&logo=opensourceinitiative)
 
 ---
 
-## 📚 Índice
-- [Links Úteis](#-links-úteis)
-- [Sobre o Projeto](#-sobre-o-projeto)
+## Índice
+- [Links Úteis](#links-úteis)
+- [Sobre o Projeto](#sobre-o-projeto)
   - [Perfis de usuário](#perfis-de-usuário)
   - [Regras-chave](#regras-chave)
-  - [Roadmap de Sprints](#-roadmap-de-sprints)
-- [Funcionalidades Principais](#-funcionalidades-principais)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Arquitetura](#-arquitetura)
+  - [Roadmap de Sprints](#roadmap-de-sprints)
+- [Funcionalidades Principais](#funcionalidades-principais)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Arquitetura](#arquitetura)
   - [Diagramas UML](#diagramas-uml)
   - [Mapeamento Componentes × MVC](#mapeamento-componentes--mvc)
-- [Instalação e Execução](#-instalação-e-execução)
+- [Instalação e Execução](#instalação-e-execução)
   - [Pré-requisitos](#pré-requisitos)
-  - [Variáveis de Ambiente](#-variáveis-de-ambiente)
-  - [Instalação de Dependências](#-instalação-de-dependências)
-  - [Como Executar a Aplicação](#-como-executar-a-aplicação)
-  - [Acessos de demonstração](#-acessos-de-demonstração)
-- [Deploy](#-deploy)
-- [Estrutura de Pastas](#-estrutura-de-pastas)
-- [Demonstração](#-demonstração)
-  - [Aplicativo Mobile](#-aplicativo-mobile)
-  - [Aplicação Web](#-aplicação-web)
-  - [Exemplo de saída no Terminal (para Back-end, API, CLI)](#-exemplo-de-saída-no-terminal-para-back-end-api-cli)
-- [Testes](#-testes)
-- [Documentações utilizadas](#-documentações-utilizadas)
-- [Autores](#-autores)
-- [Contribuição](#-contribuição)
-- [Agradecimentos](#-agradecimentos)
-- [Transparência sobre uso de IA](#-transparência-sobre-uso-de-ia)
-- [Licença](#-licença)
+  - [Variáveis de Ambiente](#variáveis-de-ambiente)
+  - [Instalação de Dependências](#instalação-de-dependências)
+  - [Como Executar a Aplicação](#como-executar-a-aplicação)
+  - [Acessos de demonstração](#acessos-de-demonstração)
+- [Deploy](#deploy)
+- [Estrutura de Pastas](#estrutura-de-pastas)
+- [Demonstração](#demonstração)
+  - [Aplicativo Mobile](#aplicativo-mobile)
+  - [Aplicação Web](#aplicação-web)
+  - [Exemplo de saída no Terminal (para Back-end, API, CLI)](#exemplo-de-saída-no-terminal-para-back-end-api-cli)
+- [Testes](#testes)
+- [Documentações utilizadas](#documentações-utilizadas)
+- [Autores](#autores)
+- [Contribuição](#contribuição)
+- [Agradecimentos](#agradecimentos)
+- [Transparência sobre uso de IA](#transparência-sobre-uso-de-ia)
+- [Licença](#licença)
 
 ---
 
-## 🔗 Links Úteis
-* 📦 **Repositório:** [github.com/fillmello/lab03_rounds](https://github.com/fillmello/lab03_rounds)
-  > 💻 **Descrição:** Repositório oficial do grupo, com todas as versões dos modelos UML e do código.
-* 🌐 **Demo Online:** _[link-da-demo-web]_ (a definir, se houver deploy)
-  > 💻 **Descrição:** Link para a aplicação em ambiente de produção (Ex: hospedado na Vercel, Netlify ou AWS S3).
-* 📱 **Download Mobile:** _Não se aplica na Release 1 (aplicação web)._
-  > 📱 **Descrição:** Se o grupo criar um app, inclua aqui os links da App Store, Google Play ou APK direto.
-* 📖 **Documentação:** [`docs/`](docs/)
-  > 📚 **Descrição:** [Arquitetura e tecnologias (tutorial)](docs/tutorial_arquitetura.md) · [Requisitos e regras de negócio](docs/requisitos.md) · [Histórias do Usuário](docs/historias-de-usuario.md) · [Diagramas UML](docs/diagramas/) · [Guia da Sprint Lab03S01](docs/sprints/lab03s01.md)
+## Links Úteis
+* **Repositório:** [github.com/fillmello/lab03_rounds](https://github.com/fillmello/lab03_rounds)
+  > **Descrição:** Repositório oficial do grupo, com todas as versões dos modelos UML e do código.
+* **Demo Online:** _[link-da-demo-web]_ (a definir, se houver deploy)
+  > **Descrição:** Link para a aplicação em ambiente de produção (Ex: hospedado na Vercel, Netlify ou AWS S3).
+* **Download Mobile:** _Não se aplica na Release 1 (aplicação web)._
+  > **Descrição:** Se o grupo criar um app, inclua aqui os links da App Store, Google Play ou APK direto.
+* **Documentação:** [`docs/`](docs/)
+  > **Descrição:** [Arquitetura e tecnologias (tutorial)](docs/tutorial_arquitetura.md) · [Requisitos e regras de negócio](docs/requisitos.md) · [Histórias do Usuário](docs/historias-de-usuario.md) · [Diagramas UML](docs/diagramas/) · [Guia da Sprint Lab03S01](docs/sprints/lab03s01.md)
 
 ---
 
-## 📝 Sobre o Projeto
+## Sobre o Projeto
 
 **Por que existe:** valorizar o mérito e o engajamento dos estudantes de forma tangível, criando um mecanismo simples de reconhecimento entre professores e alunos.
 
@@ -111,36 +111,36 @@
 > [!NOTE]
 > Regras completas: [`docs/requisitos.md`](docs/requisitos.md)
 
-### 📅 Roadmap de Sprints
+### Roadmap de Sprints
 
 | Sprint | Pontos | Entregas | Status |
 |--------|--------|----------|--------|
-| **Lab03S01** | 6 | Casos de Uso, Histórias do Usuário, Diagrama de Classes, Diagrama de Componentes | ✅ Concluída |
-| **Lab03S02** | 7 | Modelo ER, estratégia de acesso a dados (ORM/DAO), CRUD inicial de aluno e empresa parceira | ✅ Concluída |
-| **Lab03S03** | 7 | CRUD final, apresentação da arquitetura e persistência, tutorial das tecnologias (~20 min) | ✅ Concluída ([tutorial](docs/tutorial_arquitetura.md)) |
-| **Lab04S01–S03** | 21 | Release 2: sequências, vantagens, troca com cupom e apresentação final | ✅ Sprint 3 concluída |
-| **Lab05S01** | 10 | Release 3: diagramas de comunicação e implantação, QR Code no cupom, implantação em nuvem ([guia](docs/sprints/lab05s01.md), [slides](docs/apresentacao/)) | ✅ Concluída |
+| **Lab03S01** | 6 | Casos de Uso, Histórias do Usuário, Diagrama de Classes, Diagrama de Componentes | Concluída |
+| **Lab03S02** | 7 | Modelo ER, estratégia de acesso a dados (ORM/DAO), CRUD inicial de aluno e empresa parceira | Concluída |
+| **Lab03S03** | 7 | CRUD final, apresentação da arquitetura e persistência, tutorial das tecnologias (~20 min) | Concluída ([tutorial](docs/tutorial_arquitetura.md)) |
+| **Lab04S01–S03** | 21 | Release 2: sequências, vantagens, troca com cupom e apresentação final | Sprint 3 concluída |
+| **Lab05S01** | 10 | Release 3: diagramas de comunicação e implantação, QR Code no cupom, implantação em nuvem ([guia](docs/sprints/lab05s01.md), [slides](docs/apresentacao/)) | Concluída |
 
 ---
 
-## ✨ Funcionalidades Principais
+## Funcionalidades Principais
 
-- 🔐 **Autenticação Segura:** login com senha para aluno, professor e empresa parceira.
-- 📝 **Cadastro:** auto-cadastro de alunos (com seleção de instituição pré-cadastrada) e de empresas parceiras.
-- 🪙 **Distribuição de Moedas:** professor envia moedas a alunos com motivo obrigatório e validação de saldo.
-- 🔄 **Crédito Semestral:** 1.000 moedas por semestre ao professor, com acúmulo do saldo restante.
-- 📨 **Notificações por E-mail:** aviso ao aluno ao receber moedas e envio do cupom de troca.
-- 📊 **Extrato:** saldo e histórico de transações (envios, recebimentos e trocas).
-- 🎁 **Catálogo de Vantagens:** empresas cadastram vantagens com descrição, foto e custo em moedas.
-- 🎟️ **Troca com Cupom:** desconto do saldo, geração de código único e conferência pela empresa parceira.
+- **Autenticação Segura:** login com senha para aluno, professor e empresa parceira.
+- **Cadastro:** auto-cadastro de alunos (com seleção de instituição pré-cadastrada) e de empresas parceiras.
+- **Distribuição de Moedas:** professor envia moedas a alunos com motivo obrigatório e validação de saldo.
+- **Crédito Semestral:** 1.000 moedas por semestre ao professor, com acúmulo do saldo restante.
+- **Notificações por E-mail:** aviso ao aluno ao receber moedas e envio do cupom de troca.
+- **Extrato:** saldo e histórico de transações (envios, recebimentos e trocas).
+- **Catálogo de Vantagens:** empresas cadastram vantagens com descrição, foto e custo em moedas.
+- **Troca com Cupom:** desconto do saldo, geração de código único e conferência pela empresa parceira.
 
 ---
 
-## 🛠 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 Next.js + React + TypeScript no front-end; Python 3.12 + FastAPI + SQLAlchemy no back-end. SQLite no desenvolvimento e PostgreSQL em produção.
 
-### 💻 Front-end
+### Front-end
 
 * **Framework/Biblioteca:** Next.js 15 e React 19
 * **Linguagem:** TypeScript
@@ -148,7 +148,7 @@ Next.js + React + TypeScript no front-end; Python 3.12 + FastAPI + SQLAlchemy no
 * **Gerenciamento de Estado:** Estado local dos componentes React
 * **Build Tool:** Next.js
 
-### 🖥️ Back-end
+### Back-end
 
 * **Linguagem/Runtime:** Python 3.12
 * **Framework:** FastAPI
@@ -158,17 +158,17 @@ Next.js + React + TypeScript no front-end; Python 3.12 + FastAPI + SQLAlchemy no
 * **E-mail:** SMTP com `smtplib` (Mailtrap no desenvolvimento; sem SMTP configurado, o e-mail vai para o log)
 * **Testes:** pytest
 
-### 📱 Mobile (Opcional)
+### Mobile (Opcional)
 
 * **Framework:** _[Ex: React Native, Flutter — não previsto na Release 1]_
 * **Ferramentas:** _[Ex: Expo, Android Studio, Xcode]_
 
-### 🧩 Modelagem e Documentação
+### Modelagem e Documentação
 
 * **UML:** [PlantUML](https://plantuml.com/) (casos de uso, classes, componentes e sequência)
 * **Versionamento:** Git / GitHub
 
-### ⚙️ Infraestrutura & DevOps (opcional)
+### Infraestrutura & DevOps (opcional)
 
 * **Containerização:** _[Ex: Docker, Docker Compose]_
 * **Orquestração:** _[Ex: Kubernetes (K8s)]_
@@ -177,7 +177,7 @@ Next.js + React + TypeScript no front-end; Python 3.12 + FastAPI + SQLAlchemy no
 
 ---
 
-## 🏗 Arquitetura
+## Arquitetura
 
 O sistema segue o padrão **MVC (Model-View-Controller)**. A API FastAPI organiza o back-end em Controller, Service, Repository e Model; a View é o front-end Next.js, que consome a API por `fetch`. As regras de negócio ficam nos serviços e o acesso a dados em repositórios SQLAlchemy.
 
@@ -235,7 +235,7 @@ Histórias do Usuário: [`docs/historias-de-usuario.md`](docs/historias-de-usuar
 
 ---
 
-## 🔧 Instalação e Execução
+## Instalação e Execução
 
 ### Pré-requisitos
 
@@ -245,7 +245,7 @@ Histórias do Usuário: [`docs/historias-de-usuario.md`](docs/historias-de-usuar
 
 ---
 
-### 🔑 Variáveis de Ambiente
+### Variáveis de Ambiente
 
 Copie [`.env.example`](.env.example) para `.env` na raiz e ajuste. **Nunca versione o `.env`.**
 
@@ -262,7 +262,7 @@ Front-end (opcional): `NEXT_PUBLIC_API_URL` (padrão: mesmo host da página, por
 
 ---
 
-### 📦 Instalação de Dependências
+### Instalação de Dependências
 
 ```bash
 git clone https://github.com/fillmello/lab03_rounds.git
@@ -279,7 +279,7 @@ cd frontend && npm install
 
 ---
 
-### ⚡ Como Executar a Aplicação
+### Como Executar a Aplicação
 
 Em dois terminais:
 
@@ -291,13 +291,13 @@ uvicorn src.main:app --reload --port 8000
 cd frontend && npm run dev
 ```
 
-🚀 *API em **http://localhost:8000** (documentação interativa em `/docs`) e front-end em **http://localhost:3000**.*
+*API em **http://localhost:8000** (documentação interativa em `/docs`) e front-end em **http://localhost:3000**.*
 
 Ao iniciar, a aplicação cria as tabelas, três instituições de exemplo e um professor de demonstração.
 
 ---
 
-### 👤 Acessos de demonstração
+### Acessos de demonstração
 
 | Perfil | Como entrar |
 | :--- | :--- |
@@ -307,7 +307,7 @@ Ao iniciar, a aplicação cria as tabelas, três instituições de exemplo e um 
 
 ---
 
-## 🚀 Deploy
+## Deploy
 
 Front-end no **Vercel** e API + PostgreSQL no **Render**, com e-mails pelo **Mailtrap**. O Next.js repassa `/api` e `/uploads` para a API, então o navegador fala com um só site e o cookie de sessão continua funcionando.
 
@@ -317,7 +317,7 @@ Front-end no **Vercel** e API + PostgreSQL no **Render**, com e-mails pelo **Mai
 
 ---
 
-## 📂 Estrutura de Pastas
+## Estrutura de Pastas
 
 ```
 .
@@ -348,17 +348,17 @@ Front-end no **Vercel** e API + PostgreSQL no **Render**, com e-mails pelo **Mai
 
 ---
 
-## 🎥 Demonstração da Sprint 1
+## Demonstração da Sprint 1
 
 O roteiro abaixo reproduz os fluxos avaliados na Sprint 1. Para a apresentação, execute-o com
 o backend, o frontend e o Mailtrap configurados. As credenciais devem permanecer somente no
 `.env` local.
 
-### 📱 Aplicativo Mobile
+### Aplicativo Mobile
 
 _Não se aplica na Release 1 (aplicação web). Se o grupo desenvolver uma versão mobile, adicione aqui GIFs e capturas de tela._
 
-### 🌐 Fluxo funcional
+### Fluxo funcional
 
 1. Acesse o painel como professor usando a conta de demonstração.
 2. Cadastre um aluno na mesma instituição do professor.
@@ -372,7 +372,7 @@ _Não se aplica na Release 1 (aplicação web). Se o grupo desenvolver uma vers�
 Para registrar a demonstração no repositório, adicione nesta seção o link do vídeo ou imagens
 geradas durante a aula. O código e os testes automatizados cobrem os mesmos cenários do roteiro.
 
-### 💻 Exemplo de Saída no Terminal (para Back-end, API, CLI)
+### Exemplo de Saída no Terminal (para Back-end, API, CLI)
 
 > _Exemplo ilustrativo. Ajuste rotas e campos à API real do grupo._
 
@@ -406,7 +406,7 @@ curl -b cookies.txt -X POST 'http://localhost:8000/api/moedas/enviar' \
 
 ---
 
-## 🧪 Testes
+## Testes
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -419,32 +419,32 @@ python -m pytest -q
 
 ---
 
-## 🔗 Documentações utilizadas
+## Documentações utilizadas
 
-* 📖 **PlantUML:** [Documentação Oficial](https://plantuml.com/)
-* 📖 **UML:** [Guia de Diagramas UML](https://www.uml-diagrams.org/)
-* 📖 **Guia de Estilo:** [**Conventional Commits** (Padrão de Mensagens)](https://www.conventionalcommits.org/en/v1.0.0/)
-* 📖 **Documentação Interna:** [Requisitos](docs/requisitos.md) · [Histórias do Usuário](docs/historias-de-usuario.md)
-* 📖 _[Framework/ORM/banco escolhidos pelo grupo]_
+* **PlantUML:** [Documentação Oficial](https://plantuml.com/)
+* **UML:** [Guia de Diagramas UML](https://www.uml-diagrams.org/)
+* **Guia de Estilo:** [**Conventional Commits** (Padrão de Mensagens)](https://www.conventionalcommits.org/en/v1.0.0/)
+* **Documentação Interna:** [Requisitos](docs/requisitos.md) · [Histórias do Usuário](docs/historias-de-usuario.md)
+* _[Framework/ORM/banco escolhidos pelo grupo]_
 
 ---
 
-## 👥 Autores
+## Autores
 
 **Professor:** _Nome do professor_
 
-| 👤 Nome | 🖼️ Foto | :octocat: GitHub | 💼 LinkedIn | 📤 Gmail |
+| Nome | Foto | GitHub | LinkedIn | Gmail |
 |---------|----------|-----------------|-------------|-----------|
 | Nome 1  | <div align="center"><img src="https://joaopauloaramuni.github.io/image/aramunilogo.png" width="70px" height="70px"></div> | <div align="center"><a href="https://github.com/user1"><img src="https://joaopauloaramuni.github.io/image/github6.png" width="50px" height="50px"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/user1"><img src="https://joaopauloaramuni.github.io/image/linkedin2.png" width="50px" height="50px"></a></div> | <div align="center"><a href="mailto:user1@gmail.com"><img src="https://joaopauloaramuni.github.io/image/gmail3.png" width="50px" height="50px"></a></div> |
 | Nome 2  | <div align="center"><img src="https://joaopauloaramuni.github.io/image/aramunilogo.png" width="70px" height="70px"></div> | <div align="center"><a href="https://github.com/user2"><img src="https://joaopauloaramuni.github.io/image/github6.png" width="50px" height="50px"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/user2"><img src="https://joaopauloaramuni.github.io/image/linkedin2.png" width="50px" height="50px"></a></div> | <div align="center"><a href="mailto:user2@gmail.com"><img src="https://joaopauloaramuni.github.io/image/gmail3.png" width="50px" height="50px"></a></div> |
 | Nome 3  | <div align="center"><img src="https://joaopauloaramuni.github.io/image/aramunilogo.png" width="70px" height="70px"></div> | <div align="center"><a href="https://github.com/user3"><img src="https://joaopauloaramuni.github.io/image/github6.png" width="50px" height="50px"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/user3"><img src="https://joaopauloaramuni.github.io/image/linkedin2.png" width="50px" height="50px"></a></div> | <div align="center"><a href="mailto:user3@gmail.com"><img src="https://joaopauloaramuni.github.io/image/gmail3.png" width="50px" height="50px"></a></div> |
 
 > [!TIP]
-> 💡 **Dica:** Escolha uma foto profissional, preferencialmente de rosto, evitando imagens com baixa qualidade, filtros excessivos ou elementos distrativos.
+> **Dica:** Escolha uma foto profissional, preferencialmente de rosto, evitando imagens com baixa qualidade, filtros excessivos ou elementos distrativos.
 
 ---
 
-## 🤝 Contribuição
+## Contribuição
 Guia para contribuições ao projeto.
 
 1. Faça um `fork` do projeto.
@@ -454,11 +454,11 @@ Guia para contribuições ao projeto.
 5. Abra um **Pull Request (PR)**.
 
 > [!IMPORTANT]
-> 📝 **Regras:** commits pequenos e frequentes, com mensagens claras (ex.: `docs: adiciona diagrama de casos de uso`). Sempre que um modelo UML for alterado, versione o `.puml` **e** a imagem gerada. Veja também o arquivo [`CONTRIBUTING.md`](./CONTRIBUTING.md), se existir.
+> **Regras:** commits pequenos e frequentes, com mensagens claras (ex.: `docs: adiciona diagrama de casos de uso`). Sempre que um modelo UML for alterado, versione o `.puml` **e** a imagem gerada. Veja também o arquivo [`CONTRIBUTING.md`](./CONTRIBUTING.md), se existir.
 
 ---
 
-## 🙏 Agradecimentos
+## Agradecimentos
 Em ambiente acadêmico, citar fontes e inspirações é crucial (integridade acadêmica).
 
 Gostaria de agradecer aos seguintes canais e pessoas que foram fundamentais para o desenvolvimento deste projeto:
@@ -469,15 +469,15 @@ Gostaria de agradecer aos seguintes canais e pessoas que foram fundamentais para
 
 ---
 
-## 🤖 Transparência sobre uso de IA
+## Transparência sobre uso de IA
 
 Em conformidade com a política de uso responsável de Inteligência Artificial da disciplina, a estrutura-base deste repositório (rascunhos dos diagramas PlantUML, histórias do usuário e README) foi gerada com apoio da ferramenta **Claude (Anthropic)**.
 
-> ✍️ _O grupo deve descrever aqui o que foi gerado com IA, o que foi revisado/alterado e as decisões próprias tomadas._
+> _O grupo deve descrever aqui o que foi gerado com IA, o que foi revisado/alterado e as decisões próprias tomadas._
 
 ---
 
-## 📄 Licença
+## Licença
 
 Este projeto é distribuído sob a **Licença MIT**. _(Adicione o arquivo `LICENSE` ou ajuste esta seção conforme a decisão do grupo.)_
 
