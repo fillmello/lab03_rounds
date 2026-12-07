@@ -1,0 +1,46 @@
+@startuml diagrama-de-implantacao
+!pragma layout smetana
+title Diagrama de Implantação - Sistema de Moeda Estudantil (Lab05S01)
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Usuário\n(Aluno / Professor / Empresa)" as User
+
+node "Dispositivo do usuário" <<device>> {
+  node "Navegador Web" <<execution environment>> as Browser {
+    artifact "Páginas React\n(bundle Next.js)" as Pages
+    artifact "Cookie de sessão\n(HttpOnly, SameSite=Lax)" as Cookie
+  }
+}
+
+node "Vercel" <<cloud platform>> {
+  node "Edge / Node.js" <<execution environment>> as VercelRt {
+    artifact "frontend/\nNext.js 15 (next build)" as Next
+    artifact "next.config.mjs\nrewrites /api e /uploads" as Rewrites
+  }
+}
+
+node "Render" <<cloud platform>> {
+  node "Web Service (Python 3.12)" <<execution environment>> as RenderWeb {
+    artifact "src.main:app\nFastAPI + Uvicorn" as Api
+    artifact "uploads/\n(fotos das vantagens)" as Uploads
+  }
+  database "PostgreSQL gerenciado\nmoeda_estudantil" as PG
+}
+
+cloud "Mailtrap" <<sistema externo>> {
+  node "SMTP Sandbox" as SMTP
+}
+
+artifact "render.yaml\n(blueprint)" as Blueprint
+artifact "Variáveis de ambiente\nDATABASE_URL, SESSION_SECRET,\nCOOKIE_SECURE, MAIL_*" as Env
+
+User --> Browser
+Browser --> VercelRt : HTTPS 443\npáginas e /api (mesma origem)
+VercelRt --> RenderWeb : HTTPS 443\nproxy /api/* e /uploads/*
+RenderWeb --> PG : TCP 5432\nSQLAlchemy + psycopg 3
+RenderWeb --> SMTP : SMTP 2525 + STARTTLS\ncupom com QR Code
+Blueprint ..> RenderWeb : <<deploy>>
+Blueprint ..> PG : <<deploy>>
+Env ..> RenderWeb : <<configura>>
+@enduml

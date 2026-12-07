@@ -1,0 +1,50 @@
+@startuml comunicacao-trocar-vantagem-qrcode
+!pragma layout smetana
+allowmixing
+title Diagrama de Comunicação - Trocar vantagem com QR Code (Lab05S01)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam object {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+actor "Aluno" as Aluno
+object ":Navegador (Next.js View)" as View
+object ":vantagens (Controller)" as Ctrl
+object ":deps (autenticação)" as Deps
+object ":moedas (Service)" as Svc
+object ":repositories (Repository)" as Repo
+object "troca:TrocaVantagem" as Troca
+object ":Session (SQLAlchemy)" as DB
+object ":notificacao (Service)" as Notif
+object ":qrcode_cupom (Service)" as QR
+object ":BackgroundTasks" as BG
+object ":Servidor SMTP (Mailtrap)" as SMTP
+actor "Empresa Parceira" as Empresa
+
+Aluno -- View : 1: resgatar(vantagem)
+View -- Ctrl : 1.1: POST /api/vantagens/{id}/resgatar
+Ctrl -- Deps : 1.1.1: current_student(cookie)
+Ctrl -- Svc : 1.1.2: redeem_advantage(aluno, id)
+Svc -- Repo : 1.1.2.1: find_advantage(id)
+Svc -- Troca : 1.1.2.2: [saldo >= custo] <<create>>(codigo = _new_code())
+Svc -- DB : 1.1.2.3: aluno.saldo -= custo; add(troca); commit()
+Ctrl -- Notif : 1.1.3: cupom_aluno(..., codigo)\n1.1.4: cupom_parceiro(..., codigo)
+Notif -- QR : 1.1.3.1: gerar_png(codigo)
+Ctrl -- BG : 1.1.5: add_task(send_email, cupom)\n1.1.6: add_task(send_email, conferência)
+BG -- SMTP : 2: send_email(cupom + QR Code)\n3: send_email(conferência)
+SMTP -- Aluno : 2.1: e-mail com código e QR Code anexo
+SMTP -- Empresa : 3.1: e-mail com o mesmo código
+
+note bottom of QR
+  O QR Code codifica exatamente o mesmo
+  texto do código do cupom (ex.: ABCDE-23456),
+  o mesmo enviado à empresa para conferência.
+end note
+
+legend right
+  Mensagens 2 e 3 rodam depois da resposta HTTP
+  (BackgroundTasks), sem atrasar o resgate.
+endlegend
+@enduml

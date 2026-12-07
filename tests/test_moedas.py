@@ -107,7 +107,7 @@ def test_resgate_desconta_saldo_e_envia_o_mesmo_codigo_ao_aluno_e_ao_parceiro(
     body = response.json()
     assert body["saldo_restante"] == 30
     assert {m["To"] for m in outbox} == {student["email"], company["email"]}
-    assert all(body["codigo"] in m.get_content() for m in outbox)
+    assert all(body["codigo"] in m.get_body(("plain",)).get_content() for m in outbox)
     assert client.get("/api/extratos/aluno").json()["trocas"][0]["codigo"] == body["codigo"]
 
     client.post("/api/logout")
