@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import { apiRequest, errorText } from "../../../lib/api";
+import { Field } from "../../../components/painel/Field";
+import { apiRequest } from "../../../lib/api";
+import { useRegistration } from "../../../lib/useRegistration";
 
 type Institution = { id: number; nome: string };
 
 export default function StudentRegistrationPage() {
   const [institutions, setInstitutions] = useState<Institution[]>([]);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState(false);
+  const { message, error, register } = useRegistration("/alunos");
 
   useEffect(() => {
     apiRequest<Institution[]>("/instituicoes").then(setInstitutions).catch(() => setInstitutions([]));
@@ -20,23 +21,15 @@ export default function StudentRegistrationPage() {
     const formElement = event.currentTarget; // currentTarget vira null depois de um await
     const form = new FormData(formElement);
     const onlyDigits = (value: FormDataEntryValue | null) => String(value || "").replace(/\D/g, "");
-    try {
-      const student = await apiRequest<{ id: number }>("/alunos", {
-        method: "POST",
-        body: JSON.stringify({
-          nome: form.get("nome"), email: form.get("email"), login: form.get("login"),
-          senha: form.get("senha"), cpf: onlyDigits(form.get("cpf")), rg: form.get("rg"),
-          endereco: form.get("endereco"), curso: form.get("curso"),
-          instituicao_id: Number(form.get("instituicao_id")),
-        }),
-      });
-      setError(false);
-      setMessage(`Cadastro realizado. Seu ID é ${student.id}.`);
-      formElement.reset();
-    } catch (reason) {
-      setError(true);
-      setMessage(errorText(reason, "Não foi possível concluir o cadastro."));
-    }
+    await register(
+      {
+        nome: form.get("nome"), email: form.get("email"), login: form.get("login"),
+        senha: form.get("senha"), cpf: onlyDigits(form.get("cpf")), rg: form.get("rg"),
+        endereco: form.get("endereco"), curso: form.get("curso"),
+        instituicao_id: Number(form.get("instituicao_id")),
+      },
+      formElement,
+    );
   }
 
   return (
@@ -52,7 +45,14 @@ export default function StudentRegistrationPage() {
             <Field label="Nome completo" name="nome" />
             <Field label="E-mail" name="email" type="email" />
             <Field label="Login" name="login" />
-            <Field label="Senha (mínimo 8 caracteres)" name="senha" type="password" />
+            <Field
+              label="Senha (mínimo 8 caracteres)"
+              name="senha"
+              type="password"
+              minLength={8}
+              maxLength={128}
+              autoComplete="new-password"
+            />
             <Field label="CPF" name="cpf" />
             <Field label="RG" name="rg" />
             <Field label="Endereço" name="endereco" wide />
@@ -66,9 +66,4 @@ export default function StudentRegistrationPage() {
       </section>
     </div>
   );
-}
-
-function Field({ label, name, type = "text", wide = false }: { label: string; name: string; type?: string; wide?: boolean }) {
-  const isPassword = type === "password";
-  return <label className={wide ? "span-two" : ""}>{label}<input name={name} type={type} required minLength={isPassword ? 8 : undefined} maxLength={isPassword ? 128 : undefined} autoComplete={isPassword ? "new-password" : undefined} /></label>;
 }

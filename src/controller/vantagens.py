@@ -6,34 +6,16 @@ from src.database import get_db
 from src.model.entities import Aluno, EmpresaParceira, TrocaVantagem, Usuario, Vantagem
 from src.model.schemas import ResgateResponse, TrocaResponse, VantagemResponse
 from src.repository.repositories import (
-    advantage_has_redemptions,
     find_advantage,
     find_redemption_of_company,
     list_advantages,
 )
-from src.service import fotos, moedas, notificacao
-from src.service.errors import ServiceError
+from src.service import moedas, notificacao, vantagens
 
 router = APIRouter()
 
 Description = Form(min_length=1, max_length=2000)
 Cost = Form(gt=0)
-
-
-def _clean_description(value: str) -> str:
-    value = value.strip()
-    if not value:
-        raise ServiceError(422, "A descrição é obrigatória.")
-    return value
-
-
-def _own_advantage(db: Session, advantage_id: int, company: EmpresaParceira, detail: str) -> Vantagem:
-    advantage = find_advantage(db, advantage_id)
-    if advantage is None:
-        raise HTTPException(status_code=404, detail="Vantagem não encontrada.")
-    if advantage.empresa_id != company.id:
-        raise HTTPException(status_code=403, detail=detail)
-    return advantage
 
 
 @router.post("/vantagens", response_model=VantagemResponse, status_code=201)
@@ -44,16 +26,7 @@ def create_advantage(
     company: EmpresaParceira = Depends(current_company),
     db: Session = Depends(get_db),
 ) -> Vantagem:
-    advantage = Vantagem(
-        descricao=_clean_description(descricao),
-        custo_em_moedas=custo_em_moedas,
-        foto=fotos.save_photo(foto),
-        empresa_id=company.id,
-    )
-    db.add(advantage)
-    db.commit()
-    db.refresh(advantage)
-    return advantage
+    return vantagens.create_advantage(db, company, descricao, custo_em_moedas, foto)
 
 
 @router.get("/vantagens", response_model=list[VantagemResponse])
@@ -86,17 +59,7 @@ def update_advantage(
     company: EmpresaParceira = Depends(current_company),
     db: Session = Depends(get_db),
 ) -> Vantagem:
-    advantage = _own_advantage(db, advantage_id, company, "Você só pode alterar suas vantagens.")
-    advantage.descricao = _clean_description(descricao)
-    advantage.custo_em_moedas = custo_em_moedas
-    old_photo = advantage.foto
-    if foto is not None and foto.filename:
-        advantage.foto = fotos.save_photo(foto)
-    db.commit()
-    if advantage.foto != old_photo:
-        fotos.delete_photo(old_photo)
-    db.refresh(advantage)
-    return advantage
+    return vantagens.update_advantage(db, company, advantage_id, descricao, custo_em_moedas, foto)
 
 
 @router.delete("/vantagens/{advantage_id}", status_code=204)
@@ -105,13 +68,7 @@ def delete_advantage(
     company: EmpresaParceira = Depends(current_company),
     db: Session = Depends(get_db),
 ) -> None:
-    advantage = _own_advantage(db, advantage_id, company, "Você só pode remover suas vantagens.")
-    if advantage_has_redemptions(db, advantage_id):
-        raise HTTPException(status_code=409, detail="Vantagem já possui resgates.")
-    photo = advantage.foto
-    db.delete(advantage)
-    db.commit()
-    fotos.delete_photo(photo)
+    vantagens.delete_advantage(db, company, advantage_id)
 
 
 @router.post("/vantagens/{advantage_id}/resgatar", response_model=ResgateResponse, status_code=201)

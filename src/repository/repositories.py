@@ -25,44 +25,30 @@ def list_institutions(db: Session) -> list[InstituicaoEnsino]:
     return list(db.scalars(select(InstituicaoEnsino).order_by(InstituicaoEnsino.nome)))
 
 
-def email_or_login_in_use(db: Session, email: str, login: str) -> bool:
-    return db.scalar(select(Usuario.id).where((Usuario.email == email) | (Usuario.login == login))) is not None
-
-
-def cpf_in_use(db: Session, cpf: str) -> bool:
-    return db.scalar(select(Aluno.id).where(Aluno.cpf == cpf)) is not None or db.scalar(
-        select(Professor.id).where(Professor.cpf == cpf)
-    ) is not None
-
-
-def cnpj_in_use(db: Session, cnpj: str) -> bool:
-    return db.scalar(select(EmpresaParceira.id).where(EmpresaParceira.cnpj == cnpj)) is not None
-
-
-def email_or_login_in_use_for_other(
-    db: Session, email: str, login: str, user_id: int
+def email_or_login_in_use(
+    db: Session, email: str, login: str, exclude_id: int | None = None
 ) -> bool:
-    return db.scalar(
-        select(Usuario.id).where(
-            Usuario.id != user_id,
-            ((Usuario.email == email) | (Usuario.login == login)),
-        )
-    ) is not None
+    query = select(Usuario.id).where((Usuario.email == email) | (Usuario.login == login))
+    if exclude_id is not None:
+        query = query.where(Usuario.id != exclude_id)
+    return db.scalar(query) is not None
 
 
-def cpf_in_use_for_other(db: Session, cpf: str, user_id: int) -> bool:
-    return (
-        db.scalar(select(Aluno.id).where(Aluno.cpf == cpf, Aluno.id != user_id)) is not None
-        or db.scalar(select(Professor.id).where(Professor.cpf == cpf, Professor.id != user_id)) is not None
-    )
+def cpf_in_use(db: Session, cpf: str, exclude_id: int | None = None) -> bool:
+    for model in (Aluno, Professor):
+        query = select(model.id).where(model.cpf == cpf)
+        if exclude_id is not None:
+            query = query.where(model.id != exclude_id)
+        if db.scalar(query) is not None:
+            return True
+    return False
 
 
-def cnpj_in_use_for_other(db: Session, cnpj: str, company_id: int) -> bool:
-    return db.scalar(
-        select(EmpresaParceira.id).where(
-            EmpresaParceira.cnpj == cnpj, EmpresaParceira.id != company_id
-        )
-    ) is not None
+def cnpj_in_use(db: Session, cnpj: str, exclude_id: int | None = None) -> bool:
+    query = select(EmpresaParceira.id).where(EmpresaParceira.cnpj == cnpj)
+    if exclude_id is not None:
+        query = query.where(EmpresaParceira.id != exclude_id)
+    return db.scalar(query) is not None
 
 
 def list_students_of_institution(db: Session, institution_id: int) -> list[Aluno]:

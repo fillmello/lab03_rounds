@@ -10,11 +10,8 @@ from src.model.schemas import (
 )
 from src.repository.repositories import (
     cnpj_in_use,
-    cnpj_in_use_for_other,
     cpf_in_use,
-    cpf_in_use_for_other,
     email_or_login_in_use,
-    email_or_login_in_use_for_other,
     find_institution,
     find_user_by_credentials,
 )
@@ -129,13 +126,13 @@ def update_profile(db: Session, user: Usuario, values: dict) -> None:
     """Atualiza um perfil (aluno, empresa ou professor) validando unicidade e instituição."""
     if "senha" in values:
         raise ServiceError(400, "Use a opção 'Mudar senha' para alterar sua senha.")
-    if ("email" in values or "login" in values) and email_or_login_in_use_for_other(
-        db, values.get("email", user.email), values.get("login", user.login), user.id
+    if ("email" in values or "login" in values) and email_or_login_in_use(
+        db, values.get("email", user.email), values.get("login", user.login), exclude_id=user.id
     ):
         raise ServiceError(409, DUPLICATE_COMPANY if isinstance(user, EmpresaParceira) else DUPLICATE_PERSON)
-    if "cpf" in values and cpf_in_use_for_other(db, values["cpf"], user.id):
+    if "cpf" in values and cpf_in_use(db, values["cpf"], exclude_id=user.id):
         raise ServiceError(409, DUPLICATE_PERSON)
-    if "cnpj" in values and cnpj_in_use_for_other(db, values["cnpj"], user.id):
+    if "cnpj" in values and cnpj_in_use(db, values["cnpj"], exclude_id=user.id):
         raise ServiceError(409, DUPLICATE_COMPANY)
     if "instituicao_id" in values and find_institution(db, values["instituicao_id"]) is None:
         raise ServiceError(404, "Instituição não encontrada.")

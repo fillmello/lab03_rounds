@@ -1,31 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
-import { apiRequest, errorText } from "../../../lib/api";
+import { FormEvent } from "react";
+import { Field } from "../../../components/painel/Field";
+import { useRegistration } from "../../../lib/useRegistration";
 
 export default function CompanyRegistrationPage() {
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState(false);
+  const { message, error, register } = useRegistration("/empresas");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formElement = event.currentTarget; // currentTarget vira null depois de um await
-    const form = new FormData(formElement);
-    const payload = Object.fromEntries(form);
+    const payload = Object.fromEntries(new FormData(formElement));
     payload.cnpj = String(payload.cnpj).replace(/\D/g, "");
-    try {
-      const company = await apiRequest<{ id: number }>("/empresas", {
-        method: "POST",
-        body: JSON.stringify(payload),
-      });
-      setError(false);
-      setMessage(`Cadastro realizado. Seu ID é ${company.id}.`);
-      formElement.reset();
-    } catch (reason) {
-      setError(true);
-      setMessage(errorText(reason, "Não foi possível concluir o cadastro."));
-    }
+    await register(payload, formElement);
   }
 
   return (
@@ -41,7 +29,14 @@ export default function CompanyRegistrationPage() {
           <Field label="CNPJ" name="cnpj" />
           <Field label="E-mail" name="email" type="email" />
           <Field label="Login" name="login" />
-          <Field label="Senha (mínimo 8 caracteres)" name="senha" type="password" />
+          <Field
+            label="Senha (mínimo 8 caracteres)"
+            name="senha"
+            type="password"
+            minLength={8}
+            maxLength={128}
+            autoComplete="new-password"
+          />
           <button type="submit">Cadastrar empresa</button>
         </form>
         <p className={`form-message ${error ? "error" : ""}`}>{message}</p>
@@ -49,9 +44,4 @@ export default function CompanyRegistrationPage() {
       </section>
     </div>
   );
-}
-
-function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
-  const isPassword = type === "password";
-  return <label>{label}<input name={name} type={type} required minLength={isPassword ? 8 : undefined} maxLength={isPassword ? 128 : undefined} autoComplete={isPassword ? "new-password" : undefined} /></label>;
 }
